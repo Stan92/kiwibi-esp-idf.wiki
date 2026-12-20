@@ -17,6 +17,8 @@ KIWIBI_CODE="mqtts://…" python lamp.py
 KIWIBI_CODE="mqtts://…" dotnet run
 ```
 
+In these clients, `about` and `confidential` are keyword arguments: `describe_measure("glow", "Glow", about="…", confidential=True)`, `number("value", 1, 9, confidential=True)`; in .NET, `DescribeMeasure(…, about: "…", confidential: true)`, `Parameter.Number(…) with { Confidential = true }` and `new OrderInfo(…) { About = "…" }`. Beyond 16 KB, they do not send the contract and print a message.
+
 With MicroPython, copy `kiwibi.py` and `lamp.py` to the board, then fill in the Wi-Fi and the connection code at the top of `lamp.py`. Three differences from the other clients:
 
 - **`device.check()` is called often**, in the program's loop: it reads commands, reconnects and resends what is waiting.

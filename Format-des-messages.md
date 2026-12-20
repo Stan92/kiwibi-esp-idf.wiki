@@ -21,13 +21,17 @@ Adresses MQTT, où `kiwibi` est la racine donnée par le code de connexion :
 
 ```json
 { "contract": 1, "model": "desk_lamp", "name": "Lampe de bureau", "maker": "Atelier",
-  "measures": [{ "code": "glow", "name": "Éclat", "unit": "lm", "decimals": 0 }],
+  "measures": [{ "code": "glow", "name": "Éclat", "unit": "lm", "decimals": 0, "about": "Lumière émise par la lampe." },
+               { "code": "presence_level", "name": "Présence", "unit": "%", "decimals": 0, "confidential": true }],
   "events":   [{ "code": "knocked", "name": "Lampe renversée", "alert": true }],
   "orders":   [{ "code": "glow_level", "name": "Intensité", "group": "Lumière", "warning": null, "lifetime": 30, "resend": true,
                  "parameters": [{ "code": "value", "kind": "number", "name": "Intensité", "required": true,
-                                  "min": 1, "max": 100, "unit": "%", "choices": [], "from": null }] },
+                                  "min": 1, "max": 100, "unit": "%", "choices": [], "from": null, "confidential": false }],
+                 "about": "Règle la lumière de 1 à 100 %." },
                "reboot"] }
 ```
+
+`about` (mesure, événement, ordre) et `confidential` (mesure, événement, paramètre) sont décrits dans [Décrire sa carte](Contrat#descriptions-et-données-confidentielles-040).
 
 `kind` : `text`, `number`, `choice` (avec `choices` : `[{"code":"warm","name":"Chaude"}]`), `switch`, `time`, `days`. Une sorte inconnue est traitée comme un texte.
 

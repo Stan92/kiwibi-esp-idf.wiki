@@ -21,13 +21,17 @@ MQTT topics, where `kiwibi` is the root given by the connection code:
 
 ```json
 { "contract": 1, "model": "desk_lamp", "name": "Desk lamp", "maker": "Workshop",
-  "measures": [{ "code": "glow", "name": "Glow", "unit": "lm", "decimals": 0 }],
+  "measures": [{ "code": "glow", "name": "Glow", "unit": "lm", "decimals": 0, "about": "Light given off by the lamp." },
+               { "code": "presence_level", "name": "Presence", "unit": "%", "decimals": 0, "confidential": true }],
   "events":   [{ "code": "knocked", "name": "Lamp knocked over", "alert": true }],
   "orders":   [{ "code": "glow_level", "name": "Level", "group": "Light", "warning": null, "lifetime": 30, "resend": true,
                  "parameters": [{ "code": "value", "kind": "number", "name": "Level", "required": true,
-                                  "min": 1, "max": 100, "unit": "%", "choices": [], "from": null }] },
+                                  "min": 1, "max": 100, "unit": "%", "choices": [], "from": null, "confidential": false }],
+                 "about": "Sets the light from 1 to 100 %." },
                "reboot"] }
 ```
+
+`about` (measurement, event, command) and `confidential` (measurement, event, parameter) are described in [Describing your board](Contract#descriptions-and-confidential-data-040).
 
 `kind`: `text`, `number`, `choice` (with `choices`: `[{"code":"warm","name":"Warm"}]`), `switch`, `time`, `days`. An unknown kind is handled as text.
 
