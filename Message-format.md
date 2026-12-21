@@ -6,6 +6,7 @@ MQTT topics, where `kiwibi` is the root given by the connection code:
 |---|---|---|
 | `kiwibi/v1/<board>/status` | board → server, retained | `{"online":true,"version":"1.0","capabilities":["switch"],"state":{"switch":"on"}}` |
 | `kiwibi/v1/<board>/contract` | board → server, retained | the contract, see below. `status` then carries `"contract":1` |
+| `kiwibi/v1/<board>/elements` | board → server, retained | `[{"id":"a4c1…","kind":"light","name":"Living room","reachable":true,"state":{"on":"on"}}]`; an element command arrives as `{"type":"light.on","data":{"element":"a4c1…","value":"on"}}` |
 | `kiwibi/v1/<board>/telemetry` | board → server | `{"id":"…","at":"2026-12-17T08:30:00Z","values":{"temperature":21.4}}` |
 | `kiwibi/v1/<board>/events` | board → server | `{"id":"…","at":"…","type":"motion","data":{}}` |
 | `kiwibi/v1/<board>/photos` | board → server | the same JSON as an event, a line feed, then the JPEG image as is |

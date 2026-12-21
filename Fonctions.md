@@ -14,6 +14,9 @@
 | `Describe(modèle, nom, fabricant)` | publie le [contrat](Contrat) de la carte |
 | `OnOrder(nom, description, fonction)` | déclare un ordre et le décrit à Kiwibi |
 | `DescribeMeasure(…)`, `DescribeEvent(…)` | décrit une mesure ou un événement qui n'est pas au catalogue |
+| `DescribeElementKind(…)`, `OnElementOrder(…)` | décrit une sorte d'[élément](Contrat#des-objets-derrière-la-carte--les-éléments-050) (une ampoule) et ses ordres |
+| `SetElements(liste)` | annonce la liste des éléments et leur état |
+| `Reply(ordre, résultat)` | répond à un ordre d'élément dont la fonction a rendu `Later()` |
 
 ### Les noms
 

@@ -36,6 +36,7 @@ Tout se déclare avant `Start`. Le contrat est publié à chaque connexion ; Kiw
 | `Text(code, longueur)` | un champ de saisie | le texte |
 | `Time(code)` | un sélecteur d'heure | `07:30` |
 | `Days(code)` | les jours de la semaine | `135` : lundi, mercredi, vendredi |
+| `Color(code)` | un rond de couleur et un sélecteur (0.5.0) | `ff8800`, à pleine intensité |
 | `Of(sorte, code)` | une sorte plus récente que ce composant. Un Kiwibi qui ne la connaît pas montre un champ de texte | selon la sorte |
 
 Chaque paramètre accepte `.Named("Heure")`, pour un nom différent de celui de l'ordre, `.Optional()`, et `.Confidential()` (voir plus bas).
@@ -61,6 +62,40 @@ kiwibi.OnOrder("note", note, …);
 - **`about`** s'affiche sous la courbe ou sous la commande. **L'assistant de Kiwibi ne la lit qu'après l'accord d'un administrateur du compte**, qui l'a lue d'abord ; si votre programme change le texte, l'accord est à redonner. Une phrase sur une ligne, 120 caractères au plus, sans adresse web, adresse de courrier, balise, accolade ni caractère invisible. Une description qui ne respecte pas ces règles est écartée, sans refuser le reste du contrat ; le composant le signale dans le journal de la carte (`Contrat : description de « gas » ecartee…`).
 - **`confidential`** garde la donnée hors des services d'IA : ses valeurs, ses événements, et les alertes qui portent dessus. Un administrateur du compte peut l'ouvrir, appareil par appareil. Elle reste visible dans Kiwibi comme les autres.
 - Un Kiwibi plus ancien ignore ces deux champs.
+
+### Des objets derrière la carte : les éléments (0.5.0)
+
+Une passerelle porte d'autres objets derrière elle : des ampoules Zigbee, par exemple. Kiwibi les montre dans une carte à part, une ligne par objet, avec ses commandes sur la ligne. On les appelle des **éléments**.
+
+```cpp
+kiwibi.Describe("light_gateway", "Passerelle d'ampoules", "Atelier");
+
+// La sorte d'objet, puis ses ordres. « Ampoules » : le titre de la carte dans Kiwibi.
+kiwibi.DescribeElementKind("light", "Ampoule", "Ampoules");
+kiwibi::OrderInfo level{"Luminosité", {kiwibi::Number("value", 1, 100, "%")}};
+level.lifetimeSeconds = 90;   // sur la radio, une ampoule peut mettre plus d'une minute à répondre
+kiwibi.OnElementOrder("light", "brightness", level,
+                      [](const std::string& order, const std::string& element, const kiwibi::Fields& data) {
+                          zigbee.SetLevel(element, atoi(data.at("value").c_str()), order);   // part sur la radio
+                          return kiwibi::Later();   // la réponse viendra plus tard
+                      });
+
+// Plus tard, quand l'ampoule a répondu (depuis n'importe quelle tâche) :
+kiwibi.Reply(order, kiwibi::Done());                         // ou kiwibi::Refused("ampoule injoignable")
+
+// La liste complète des objets, dans leur état du moment : à chaque changement.
+kiwibi.SetElements({{"a4c138963672c25b", "light", "Salon", true, {{"on", "on"}, {"brightness", "80"}, {"white", "2700"}}, std::nullopt}});
+```
+
+- **`DescribeElementKind(sorte, nom, groupe)`** et **`OnElementOrder(sorte, code, description, fonction)`** : avant `Start`, après `Describe`. Kiwibi appelle l'ordre `light.brightness` ; la fonction reçoit l'identifiant de l'ordre, celui de l'objet visé, et les paramètres.
+- **`Later()`** dit que l'ordre est en route : Kiwibi le montre « Envoyé » jusqu'à la réponse, donnée par **`Reply(ordre, résultat)`** avant la fin de sa validité. Une seule réponse par ordre. `Later()` est réservé aux ordres d'élément.
+- **`SetElements(liste)`** : la liste complète. Un objet qui n'y est plus a été retiré. Elle s'appelle depuis n'importe quelle tâche, même avant `Start` ; elle part à la connexion, puis à chaque reconnexion, au plus une fois par seconde, et jamais si elle n'a pas changé. `false` : liste refusée (64 objets et 16 Ko au plus, identifiants uniques).
+- **L'identifiant** d'un objet est stable : minuscules, chiffres et `_`, 40 caractères au plus, un chiffre d'abord permis (l'adresse IEEE d'une ampoule convient). Le **nom** peut changer, ou être vide : Kiwibi montre alors la sorte et la fin de l'identifiant, « Ampoule cd12 ».
+- **`reachable`** : vide tant que la carte ne le sait pas ; `false` grise la ligne, avec le dernier état connu.
+- **L'état** se range par code d'ordre. Pour les ampoules, Kiwibi connaît `on` (`on` ou `off`), `brightness` (1 à 100), `white` (en kelvins) et `color` (`ff8800`, sans intensité) : un seul des deux derniers est en vigueur. Les ordres `name` et `remove` vont dans le menu de la ligne ; donnez à `remove` un avertissement.
+- **`Color(code)`** : un paramètre couleur, six chiffres hexadécimaux en minuscules. Kiwibi la ramène à pleine intensité.
+- **L'assistant** de Kiwibi lit les noms des objets, mais pas leur état, sauf si un administrateur l'ouvre. Marquez confidentiels le paramètre du nom et l'événement « injoignable ».
+- **Les limites** : 8 sortes, 16 ordres par sorte.
 
 ### Les règles
 

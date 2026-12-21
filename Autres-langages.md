@@ -4,7 +4,7 @@ Le contrat n'est qu'un message de plus : tout programme qui parle MQTT et sait c
 
 | Dossier | Pour | Dépendances | Essayé |
 |---|---|---|---|
-| [`examples/python`](https://github.com/Stan92/kiwibi-esp-idf/tree/main/examples/python) | un ordinateur, un Raspberry Pi | `paho-mqtt`, `cryptography` | contre un serveur Kiwibi, sur PC |
+| [`examples/python`](https://github.com/Stan92/kiwibi-esp-idf/tree/main/examples/python) | un ordinateur, un Raspberry Pi. Aussi `gateway.py` : une passerelle et deux fausses ampoules, pour les éléments (0.5.0) | `paho-mqtt`, `cryptography` | contre un serveur Kiwibi, sur PC |
 | [`examples/dotnet`](https://github.com/Stan92/kiwibi-esp-idf/tree/main/examples/dotnet) | .NET 10 : ordinateur, Raspberry Pi, service | `MQTTnet` | contre un serveur Kiwibi, sur PC |
 | [`examples/micropython`](https://github.com/Stan92/kiwibi-esp-idf/tree/main/examples/micropython) | une carte sous MicroPython (essayé avec la version 1.29) | aucune : un seul fichier | contre un serveur Kiwibi, avec MicroPython pour PC ; pas sur une carte |
 

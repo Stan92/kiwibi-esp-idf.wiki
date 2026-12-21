@@ -4,7 +4,7 @@ The contract is just one more message: any program that speaks MQTT and can encr
 
 | Folder | For | Dependencies | Tried |
 |---|---|---|---|
-| [`examples/python`](https://github.com/Stan92/kiwibi-esp-idf/tree/main/examples/python) | a computer, a Raspberry Pi | `paho-mqtt`, `cryptography` | against a Kiwibi server, on a PC |
+| [`examples/python`](https://github.com/Stan92/kiwibi-esp-idf/tree/main/examples/python) | a computer, a Raspberry Pi. Also `gateway.py`: a gateway and two fake bulbs, for elements (0.5.0) | `paho-mqtt`, `cryptography` | against a Kiwibi server, on a PC |
 | [`examples/dotnet`](https://github.com/Stan92/kiwibi-esp-idf/tree/main/examples/dotnet) | .NET 10: computer, Raspberry Pi, service | `MQTTnet` | against a Kiwibi server, on a PC |
 | [`examples/micropython`](https://github.com/Stan92/kiwibi-esp-idf/tree/main/examples/micropython) | a board running MicroPython (tried with version 1.29) | none: a single file | against a Kiwibi server, with the PC build of MicroPython; not on a board |
 

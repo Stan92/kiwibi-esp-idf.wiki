@@ -14,6 +14,9 @@
 | `Describe(model, name, maker)` | publishes the board's [contract](Contract) |
 | `OnOrder(name, description, function)` | declares a command and describes it to Kiwibi |
 | `DescribeMeasure(…)`, `DescribeEvent(…)` | describes a measurement or an event that is not in the catalogue |
+| `DescribeElementKind(…)`, `OnElementOrder(…)` | describes a kind of [element](Contract#objects-behind-the-board-elements-050) (a bulb) and its commands |
+| `SetElements(list)` | announces the list of elements and their state |
+| `Reply(command, result)` | answers an element command whose handler returned `Later()` |
 
 ### Names
 

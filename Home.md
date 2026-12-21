@@ -14,4 +14,4 @@
 | [Dans un autre langage](Autres-langages) | [In another language](Other-languages) |
 | [Essais sur PC](Essais-sur-PC) | [Tests on a PC](Tests-on-a-PC) |
 
-Version 0.4. Le serveur Kiwibi n'est pas encore public. / The Kiwibi server is not public yet.
+Version 0.5. Le serveur Kiwibi n'est pas encore public. / The Kiwibi server is not public yet.

@@ -36,6 +36,7 @@ Everything is declared before `Start`. The contract is published on every connec
 | `Text(code, length)` | a text field | the text |
 | `Time(code)` | a time picker | `07:30` |
 | `Days(code)` | the days of the week | `135`: Monday, Wednesday, Friday |
+| `Color(code)` | a colour dot and a picker (0.5.0) | `ff8800`, at full intensity |
 | `Of(kind, code)` | a kind newer than this component. A Kiwibi that does not know it shows a text field | depends on the kind |
 
 Each parameter accepts `.Named("Time")`, for a name other than the command's, `.Optional()`, and `.Confidential()` (see below).
@@ -61,6 +62,40 @@ kiwibi.OnOrder("note", note, …);
 - **`about`** is shown under the chart or the command. **Kiwibi's assistant only reads it once an administrator of the account has read and accepted it**; if your program changes the text, it must be accepted again. One sentence on one line, 120 characters at most, with no web or e-mail address, tag, brace or invisible character. A description that breaks these rules is dropped, without rejecting the rest of the contract; the component says so in the board's log (`Contrat : description de « gas » ecartee…`).
 - **`confidential`** keeps the data away from AI services: its values, its events, and the alerts about it. An administrator of the account may open it, device by device. It stays visible in Kiwibi like the rest.
 - An older Kiwibi ignores both fields.
+
+### Objects behind the board: elements (0.5.0)
+
+A gateway carries other objects behind it: Zigbee bulbs, for example. Kiwibi shows them in a card of their own, one line per object, with its controls on the line. They are called **elements**.
+
+```cpp
+kiwibi.Describe("light_gateway", "Light gateway", "Workshop");
+
+// The kind of object, then its commands. "Lights": the card's title in Kiwibi.
+kiwibi.DescribeElementKind("light", "Light", "Lights");
+kiwibi::OrderInfo level{"Brightness", {kiwibi::Number("value", 1, 100, "%")}};
+level.lifetimeSeconds = 90;   // over the radio, a bulb may take more than a minute to answer
+kiwibi.OnElementOrder("light", "brightness", level,
+                      [](const std::string& order, const std::string& element, const kiwibi::Fields& data) {
+                          zigbee.SetLevel(element, atoi(data.at("value").c_str()), order);   // goes over the radio
+                          return kiwibi::Later();   // the answer will come later
+                      });
+
+// Later, when the bulb has answered (from any task):
+kiwibi.Reply(order, kiwibi::Done());                         // or kiwibi::Refused("bulb unreachable")
+
+// The full list of objects, in their current state: on every change.
+kiwibi.SetElements({{"a4c138963672c25b", "light", "Living room", true, {{"on", "on"}, {"brightness", "80"}, {"white", "2700"}}, std::nullopt}});
+```
+
+- **`DescribeElementKind(kind, name, group)`** and **`OnElementOrder(kind, code, description, handler)`**: before `Start`, after `Describe`. Kiwibi calls the command `light.brightness`; the handler receives the command's id, the target object's id and the parameters.
+- **`Later()`** says the command is on its way: Kiwibi shows it as "Sent" until the answer, given by **`Reply(command, result)`** before its lifetime ends. One answer per command. `Later()` is for element commands only.
+- **`SetElements(list)`**: the full list. An object missing from it has been removed. Call it from any task, even before `Start`; it is sent on connection, then on every reconnection, at most once a second, and never when it has not changed. `false`: list refused (64 objects and 16 KB at most, unique ids).
+- **An object's id** is stable: lowercase letters, digits and `_`, 40 characters at most, may start with a digit (a bulb's IEEE address fits). The **name** may change, or be empty: Kiwibi then shows the kind and the end of the id, "Light cd12".
+- **`reachable`**: empty until the board knows; `false` greys the line out, with the last known state.
+- **The state** is keyed by command code. For bulbs, Kiwibi knows `on` (`on` or `off`), `brightness` (1 to 100), `white` (in kelvins) and `color` (`ff8800`, without intensity): only one of the last two is in effect. The `name` and `remove` commands go into the line's menu; give `remove` a warning.
+- **`Color(code)`**: a colour parameter, six lowercase hexadecimal digits. Kiwibi brings it to full intensity.
+- **Kiwibi's assistant** reads the objects' names, but not their state, unless an administrator opens it. Mark the name parameter and the "unreachable" event as confidential.
+- **Limits**: 8 kinds, 16 commands per kind.
 
 ### Rules
 
