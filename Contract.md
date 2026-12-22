@@ -20,7 +20,7 @@ kiwibi.OnOrder("glow_level", {"Level", {kiwibi::Number("value", 1, 100, "%")}, "
 kiwibi.OnOrder("mood", {"Mood", {kiwibi::Choose("value", {{"warm", "Warm"}, {"cold", "Cold"}})}, "Light"}, …);
 kiwibi.OnOrder("blink", {"Blink", {}, "Light", "The lamp will blink."}, …);   // no parameter: a button
 
-kiwibi.Start(code, "1.0");
+kiwibi.Start(code, "1.0.0");
 ```
 
 Everything is declared before `Start`. The contract is published on every connection; Kiwibi only reads it again when it has changed.
@@ -127,6 +127,24 @@ kiwibi.SetCategory(kiwibi::Category::Watch);
 - **Optional**: without it, Kiwibi guesses from the measurements, events and commands. An administrator can also choose it in Kiwibi; the board's own category wins.
 - **An unknown category** blocks nothing: Kiwibi ignores it and accepts the contract. The component reports it in the board's log (`ContractWarnings`).
 - A Kiwibi that does not know categories yet ignores this field.
+
+### Versions (0.7.0)
+
+The board sends Kiwibi two numbers, shown on its page: **your program's**, given to `Start`, and **this component's**, added by itself.
+
+Give your program a version in the form `1.2.0` (three numbers), in the project's `CMakeLists.txt`, then pass it to `Start`:
+
+```cmake
+set(PROJECT_VER "1.2.0")
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+```
+
+```cpp
+#include "esp_app_desc.h"
+kiwibi.Start(code, esp_app_get_description()->version);
+```
+
+Without `PROJECT_VER`, ESP-IDF uses the last git commit id (`3628ec0-dirty`). A version of another form is not refused: the component writes it in the board's log, and Kiwibi shows it as it is.
 
 ### Rules
 

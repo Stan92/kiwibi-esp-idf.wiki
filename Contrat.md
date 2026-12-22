@@ -20,7 +20,7 @@ kiwibi.OnOrder("glow_level", {"Intensité", {kiwibi::Number("value", 1, 100, "%"
 kiwibi.OnOrder("mood", {"Ambiance", {kiwibi::Choose("value", {{"warm", "Chaude"}, {"cold", "Froide"}})}, "Lumière"}, …);
 kiwibi.OnOrder("blink", {"Clignoter", {}, "Lumière", "La lampe va clignoter."}, …);   // sans paramètre : un bouton
 
-kiwibi.Start(code, "1.0");
+kiwibi.Start(code, "1.0.0");
 ```
 
 Tout se déclare avant `Start`. Le contrat est publié à chaque connexion ; Kiwibi ne le relit que s'il a changé.
@@ -127,6 +127,24 @@ kiwibi.SetCategory(kiwibi::Category::Watch);
 - **Facultative** : sans elle, Kiwibi devine d'après les mesures, les événements et les ordres. Un administrateur peut aussi la choisir dans Kiwibi ; celle de la carte l'emporte.
 - **Une catégorie inconnue** n'empêche rien : Kiwibi l'ignore et accepte le contrat. Le composant la signale dans le journal de la carte (`ContractWarnings`).
 - Un Kiwibi qui ne connaît pas encore les catégories ignore ce champ.
+
+### Les versions (0.7.0)
+
+La carte envoie à Kiwibi deux numéros, montrés sur sa fiche : celui de **votre programme**, donné à `Start`, et celui de **ce composant**, ajouté seul.
+
+Donnez à votre programme une version de la forme `1.2.0` (trois nombres), dans le `CMakeLists.txt` du projet, puis passez-la à `Start` :
+
+```cmake
+set(PROJECT_VER "1.2.0")
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+```
+
+```cpp
+#include "esp_app_desc.h"
+kiwibi.Start(code, esp_app_get_description()->version);
+```
+
+Sans `PROJECT_VER`, ESP-IDF prend l'identifiant du dernier commit git (`3628ec0-dirty`). Une version d'une autre forme n'est pas refusée : le composant l'écrit dans le journal de la carte, et Kiwibi la montre telle quelle.
 
 ### Les règles
 

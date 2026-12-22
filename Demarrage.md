@@ -15,7 +15,7 @@ dependencies:
   kiwibi:
     git: https://github.com/Stan92/kiwibi-esp-idf.git
     path: kiwibi
-    version: v0.6.0
+    version: v0.7.0
 ```
 
 `idf.py build` télécharge alors le composant, ainsi que le client MQTT et cJSON d'Espressif.
@@ -44,7 +44,7 @@ void Connecter(const std::string& code)   // une fois le Wi-Fi connecté
     });
 
     // 2. La liaison. false : le code est incorrect.
-    client.Start(code, "1.0");
+    client.Start(code, "1.0.0");
 }
 
 void ChaqueMinute()

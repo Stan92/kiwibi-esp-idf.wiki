@@ -3,7 +3,7 @@
 | Fonction | Rôle |
 |---|---|
 | `OnOrder(nom, fonction)` | déclare un ordre. Kiwibi ne propose que les ordres déclarés, dans cet ordre |
-| `Start(code, version)` | se connecte, puis se reconnecte seul après une coupure. `version` est celle de votre programme |
+| `Start(code, version)` | se connecte, puis se reconnecte seul après une coupure. `version` est celle de votre programme, sous la forme `1.2.0` : voir [Les versions](Contrat#les-versions-070) |
 | `Stop()` | annonce le départ, puis coupe la liaison. À appeler aussi avant un redémarrage voulu |
 | `IsConnected()` | dit si la carte est reliée en ce moment |
 | `Measure(valeurs)` | envoie des nombres |

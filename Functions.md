@@ -3,7 +3,7 @@
 | Function | Purpose |
 |---|---|
 | `OnOrder(name, function)` | declares a command. Kiwibi only offers declared commands, in this order |
-| `Start(code, version)` | connects, then reconnects by itself after an outage. `version` is your program's version |
+| `Start(code, version)` | connects, then reconnects by itself after an outage. `version` is your program's version, in the form `1.2.0`: see [Versions](Contract#versions-070) |
 | `Stop()` | announces that the board is leaving, then disconnects. Also call it before a deliberate restart |
 | `IsConnected()` | tells whether the board is currently connected |
 | `Measure(values)` | sends numbers |
