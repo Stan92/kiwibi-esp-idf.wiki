@@ -97,6 +97,37 @@ kiwibi.SetElements({{"a4c138963672c25b", "light", "Living room", true, {{"on", "
 - **Kiwibi's assistant** reads the objects' names, but not their state, unless an administrator opens it. Mark the name parameter and the "unreachable" event as confidential.
 - **Limits**: 8 kinds, 16 commands per kind.
 
+### Category (0.6.0)
+
+The board's main role, for its icon in Kiwibi. **One per board**, even if it does several things: a watch that plays the radio stays a watch, and its radio appears on its page with its commands.
+
+```cpp
+kiwibi.Describe("round", "Round watch");
+kiwibi.SetCategory(kiwibi::Category::Watch);
+```
+
+| Code | Constant | For |
+|---|---|---|
+| `sensor` | `Category::Sensor` | sensor: temperature, humidity, air… |
+| `motion` | `Category::Motion` | presence detector |
+| `contact` | `Category::Contact` | door or window opening |
+| `camera` | `Category::Camera` | camera |
+| `light` | `Category::Light` | lamp, bulb |
+| `plug` | `Category::Plug` | smart plug |
+| `switch` | `Category::Switch` | switch, relay |
+| `climate` | `Category::Climate` | heating, air conditioning, ventilation |
+| `meter` | `Category::Meter` | electricity or water meter |
+| `display` | `Category::Display` | screen |
+| `watch` | `Category::Watch` | watch, clock |
+| `radio` | `Category::Radio` | radio |
+| `speaker` | `Category::Speaker` | speaker, doorbell |
+| `gateway` | `Category::Gateway` | gateway to other devices |
+| `other` | `Category::Other` | other |
+
+- **Optional**: without it, Kiwibi guesses from the measurements, events and commands. An administrator can also choose it in Kiwibi; the board's own category wins.
+- **An unknown category** blocks nothing: Kiwibi ignores it and accepts the contract. The component reports it in the board's log (`ContractWarnings`).
+- A Kiwibi that does not know categories yet ignores this field.
+
 ### Rules
 
 - **Codes**: lowercase without accents, digits and `_`, a letter first, 40 characters at most. They are only valid for your board: two developers can pick the same one without clashing.

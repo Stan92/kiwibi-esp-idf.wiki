@@ -12,6 +12,7 @@
 | `OnPhotoAnswered(fonction)` | dit si une photo a été rangée ou refusée |
 | `SetState(valeurs)` | annonce l'état des actionneurs et des réglages. N'envoie rien si rien n'a changé |
 | `Describe(modèle, nom, fabricant)` | publie le [contrat](Contrat) de la carte |
+| `SetCategory(catégorie)` | donne le rôle principal de la carte, pour son [icône](Contrat#la-catégorie-060) |
 | `OnOrder(nom, description, fonction)` | déclare un ordre et le décrit à Kiwibi |
 | `DescribeMeasure(…)`, `DescribeEvent(…)` | décrit une mesure ou un événement qui n'est pas au catalogue |
 | `DescribeElementKind(…)`, `OnElementOrder(…)` | décrit une sorte d'[élément](Contrat#des-objets-derrière-la-carte--les-éléments-050) (une ampoule) et ses ordres |
@@ -22,11 +23,13 @@
 
 Les noms ci-dessous sont ceux du catalogue de Kiwibi, son vocabulaire commun, où chaque grandeur a son unité : elle n'est donc jamais envoyée. Pour tout le reste, la carte [se décrit elle-même](Contrat).
 
-- **Mesures** : `temperature` (°C), `humidity` (%), `pressure` (hPa), `light` (lux), `sound` (dB), `gas_resistance` (Ω), `gas_level` (%).
+- **Mesures** : `temperature` (°C), `humidity` (%), `pressure` (hPa), `light` (lux), `sound` (dB), `gas_resistance` (Ω), `gas_level` (%), `chip_temperature` (°C), `storage_free` (%), `battery` (%, de 0 à 100), `battery_voltage` (V).
 - **Événements** : `motion`, `gas_alarm`, `window_open`, `air_poor`, `moved`, `person`, `snapshot`.
 - **Ordres** : `notify`, `drawing`, `switch`, `reboot`, `shutdown`, `ask`, et des réglages comme `volume`, `brightness` ou `alarm`.
 
 Deux capteurs de la même grandeur sur une carte se distinguent par un point : `temperature.outside`. En ajouter au catalogue ne demande pas de modifier ce composant.
+
+Depuis la 0.6.0, `kiwibi/Vocabulary.h` (inclus par `Client.h`) les donne en constantes : `kiwibi::Measure::Temperature`, `kiwibi::Event::Motion`… Une faute de frappe ne compile pas. Un nom ajouté à Kiwibi après cette version s'écrit en toutes lettres.
 
 ### Les réglages
 

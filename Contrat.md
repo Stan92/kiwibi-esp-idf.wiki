@@ -97,6 +97,37 @@ kiwibi.SetElements({{"a4c138963672c25b", "light", "Salon", true, {{"on", "on"}, 
 - **L'assistant** de Kiwibi lit les noms des objets, mais pas leur état, sauf si un administrateur l'ouvre. Marquez confidentiels le paramètre du nom et l'événement « injoignable ».
 - **Les limites** : 8 sortes, 16 ordres par sorte.
 
+### La catégorie (0.6.0)
+
+Le rôle principal de la carte, pour son icône dans Kiwibi. **Une seule par carte**, même si elle fait plusieurs choses : une montre qui joue la radio reste une montre, et sa radio apparaît dans sa page avec ses commandes.
+
+```cpp
+kiwibi.Describe("round", "Montre ronde");
+kiwibi.SetCategory(kiwibi::Category::Watch);
+```
+
+| Code | Constante | Pour |
+|---|---|---|
+| `sensor` | `Category::Sensor` | capteur : température, humidité, air… |
+| `motion` | `Category::Motion` | détecteur de présence |
+| `contact` | `Category::Contact` | ouverture d'une porte, d'une fenêtre |
+| `camera` | `Category::Camera` | caméra |
+| `light` | `Category::Light` | lampe, ampoule |
+| `plug` | `Category::Plug` | prise commandée |
+| `switch` | `Category::Switch` | interrupteur, relais |
+| `climate` | `Category::Climate` | chauffage, climatisation, ventilation |
+| `meter` | `Category::Meter` | compteur d'électricité, d'eau |
+| `display` | `Category::Display` | écran |
+| `watch` | `Category::Watch` | montre, horloge |
+| `radio` | `Category::Radio` | radio |
+| `speaker` | `Category::Speaker` | enceinte, sonnette |
+| `gateway` | `Category::Gateway` | passerelle vers d'autres objets |
+| `other` | `Category::Other` | autre |
+
+- **Facultative** : sans elle, Kiwibi devine d'après les mesures, les événements et les ordres. Un administrateur peut aussi la choisir dans Kiwibi ; celle de la carte l'emporte.
+- **Une catégorie inconnue** n'empêche rien : Kiwibi l'ignore et accepte le contrat. Le composant la signale dans le journal de la carte (`ContractWarnings`).
+- Un Kiwibi qui ne connaît pas encore les catégories ignore ce champ.
+
 ### Les règles
 
 - **Les codes** : minuscules sans accent, chiffres et `_`, une lettre d'abord, 40 caractères au plus. Ils ne valent que pour votre carte : deux développeurs peuvent choisir le même sans se gêner.

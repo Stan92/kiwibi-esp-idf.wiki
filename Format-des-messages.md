@@ -21,7 +21,7 @@ Adresses MQTT, où `kiwibi` est la racine donnée par le code de connexion :
 **Contrat** : ce qui est vide peut être omis ; un simple code dans une liste renvoie au vocabulaire commun.
 
 ```json
-{ "contract": 1, "model": "desk_lamp", "name": "Lampe de bureau", "maker": "Atelier",
+{ "contract": 1, "model": "desk_lamp", "name": "Lampe de bureau", "maker": "Atelier", "category": "light",
   "measures": [{ "code": "glow", "name": "Éclat", "unit": "lm", "decimals": 0, "about": "Lumière émise par la lampe." },
                { "code": "presence_level", "name": "Présence", "unit": "%", "decimals": 0, "confidential": true }],
   "events":   [{ "code": "knocked", "name": "Lampe renversée", "alert": true }],

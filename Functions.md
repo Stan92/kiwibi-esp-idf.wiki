@@ -12,6 +12,7 @@
 | `OnPhotoAnswered(function)` | tells whether a photo was stored or rejected |
 | `SetState(values)` | publishes the state of actuators and settings. Sends nothing if nothing changed |
 | `Describe(model, name, maker)` | publishes the board's [contract](Contract) |
+| `SetCategory(category)` | gives the board's main role, for its [icon](Contract#category-060) |
 | `OnOrder(name, description, function)` | declares a command and describes it to Kiwibi |
 | `DescribeMeasure(…)`, `DescribeEvent(…)` | describes a measurement or an event that is not in the catalogue |
 | `DescribeElementKind(…)`, `OnElementOrder(…)` | describes a kind of [element](Contract#objects-behind-the-board-elements-050) (a bulb) and its commands |
@@ -22,11 +23,13 @@
 
 The names below come from the Kiwibi catalogue, its shared vocabulary, where each quantity has its unit, so the unit is never sent. For everything else, the board [describes itself](Contract).
 
-- **Measurements**: `temperature` (°C), `humidity` (%), `pressure` (hPa), `light` (lux), `sound` (dB), `gas_resistance` (Ω), `gas_level` (%).
+- **Measurements**: `temperature` (°C), `humidity` (%), `pressure` (hPa), `light` (lux), `sound` (dB), `gas_resistance` (Ω), `gas_level` (%), `chip_temperature` (°C), `storage_free` (%), `battery` (%, 0 to 100), `battery_voltage` (V).
 - **Events**: `motion`, `gas_alarm`, `window_open`, `air_poor`, `moved`, `person`, `snapshot`.
 - **Commands**: `notify`, `drawing`, `switch`, `reboot`, `shutdown`, `ask`, and settings such as `volume`, `brightness` or `alarm`.
 
 Two sensors of the same quantity on one board are told apart with a dot: `temperature.outside`. Adding names to the catalogue does not require changing this component.
+
+Since 0.6.0, `kiwibi/Vocabulary.h` (included by `Client.h`) provides them as constants: `kiwibi::Measure::Temperature`, `kiwibi::Event::Motion`… A typo does not compile. A name added to Kiwibi after this version is written out in full.
 
 ### Settings
 

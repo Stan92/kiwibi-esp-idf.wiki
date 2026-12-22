@@ -21,7 +21,7 @@ MQTT topics, where `kiwibi` is the root given by the connection code:
 **Contract**: empty fields may be left out; a bare code in a list refers to the shared vocabulary.
 
 ```json
-{ "contract": 1, "model": "desk_lamp", "name": "Desk lamp", "maker": "Workshop",
+{ "contract": 1, "model": "desk_lamp", "name": "Desk lamp", "maker": "Workshop", "category": "light",
   "measures": [{ "code": "glow", "name": "Glow", "unit": "lm", "decimals": 0, "about": "Light given off by the lamp." },
                { "code": "presence_level", "name": "Presence", "unit": "%", "decimals": 0, "confidential": true }],
   "events":   [{ "code": "knocked", "name": "Lamp knocked over", "alert": true }],

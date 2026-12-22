@@ -17,7 +17,7 @@ KIWIBI_CODE="mqtts://…" python lamp.py
 KIWIBI_CODE="mqtts://…" dotnet run
 ```
 
-In these clients, `about` and `confidential` are keyword arguments: `describe_measure("glow", "Glow", about="…", confidential=True)`, `number("value", 1, 9, confidential=True)`; in .NET, `DescribeMeasure(…, about: "…", confidential: true)`, `Parameter.Number(…) with { Confidential = true }` and `new OrderInfo(…) { About = "…" }`. Beyond 16 KB, they do not send the contract and print a message.
+In these clients, the category is an argument of `describe`: `describe("desk_lamp", "Desk lamp", category=kiwibi.Category.LIGHT)`; in .NET, `Describe(…, category: Category.Light)`. The same constants exist for measurements and events (`kiwibi.Measure.TEMPERATURE`, `Measure.Temperature`). `about` and `confidential` are keyword arguments: `describe_measure("glow", "Glow", about="…", confidential=True)`, `number("value", 1, 9, confidential=True)`; in .NET, `DescribeMeasure(…, about: "…", confidential: true)`, `Parameter.Number(…) with { Confidential = true }` and `new OrderInfo(…) { About = "…" }`. Beyond 16 KB, they do not send the contract and print a message.
 
 With MicroPython, copy `kiwibi.py` and `lamp.py` to the board, then fill in the Wi-Fi and the connection code at the top of `lamp.py`. Three differences from the other clients:
 
