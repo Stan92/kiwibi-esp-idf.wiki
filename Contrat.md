@@ -146,6 +146,37 @@ kiwibi.Start(code, esp_app_get_description()->version);
 
 Sans `PROJECT_VER`, ESP-IDF prend l'identifiant du dernier commit git (`3628ec0-dirty`). Une version d'une autre forme n'est pas refusée : le composant l'écrit dans le journal de la carte, et Kiwibi la montre telle quelle.
 
+### Les langues (0.8.0)
+
+Chaque personne voit Kiwibi dans sa langue (français ou anglais). Les textes de la carte aussi, si elle les traduit : noms, paramètres, choix, avertissements, groupes, sortes d'éléments et descriptions.
+
+```cpp
+namespace Key = kiwibi::Key;
+kiwibi.SetLanguage("fr");   // la langue des textes écrits plus haut ; le français si on ne dit rien
+kiwibi.Translate("en", {{Key::Name(), "Desk lamp"},
+                        {Key::Signal("glow"), "Glow"},
+                        {Key::About("glow"), "Light given out, measured by the lamp's sensor."},
+                        {Key::Group("Lumière"), "Light"},
+                        {Key::Order("mood"), "Mood"},
+                        {Key::Choice("mood", "value", "warm"), "Warm"}});
+```
+
+| Clé | Le texte |
+|---|---|
+| `Key::Name()` | le nom du modèle (`Describe`) |
+| `Key::Signal(code)`, `Key::About(code)` | le nom d'une mesure ou d'un événement, sa description |
+| `Key::Order(code)`, `Key::OrderAbout(code)`, `Key::Warning(code)` | le nom d'un ordre, sa description, son avertissement |
+| `Key::Parameter(ordre, paramètre)`, `Key::Choice(ordre, paramètre, choix)` | le nom d'un paramètre, d'un choix |
+| `Key::Group(nom)` | un groupe d'ordres, d'après son nom dans la langue de la carte |
+| `Key::Kind(sorte)`, `Key::Order("light.on")` | une sorte d'éléments, l'un de ses ordres |
+
+- **Facultatif** : ce qui n'est pas traduit reste dans la langue de la carte.
+- **Le vocabulaire commun est déjà traduit** par Kiwibi : `temperature`, `reboot`… n'ont rien à traduire.
+- Une clé qui ne désigne aucun texte, ou une traduction dans la langue de la carte, est laissée de côté sans refuser le contrat ; le composant le signale dans le journal (`ContractWarnings`).
+- Une description traduite suit la même règle que les autres (120 caractères, sans adresse ni balise). Si l'une d'elles change, l'accord donné à l'assistant tombe, comme pour la description d'origine.
+- Les traductions comptent dans les 16 Ko du contrat.
+- Un Kiwibi plus ancien ignore ces deux champs.
+
 ### Les règles
 
 - **Les codes** : minuscules sans accent, chiffres et `_`, une lettre d'abord, 40 caractères au plus. Ils ne valent que pour votre carte : deux développeurs peuvent choisir le même sans se gêner.
@@ -153,4 +184,4 @@ Sans `PROJECT_VER`, ESP-IDF prend l'identifiant du dernier commit git (`3628ec0-
 - **Les limites** : 16 Ko pour le contrat, 64 mesures et événements, 64 ordres, 10 paramètres par ordre, noms de 60 caractères sur une ligne, unité de 12 caractères.
 - **Un contrat incorrect est refusé en entier**, et Kiwibi garde le précédent. Vérifiez donc les codes et les limites. Au-delà de 16 Ko, le composant ne l'envoie pas et l'écrit dans le journal de la carte.
 - **Un programme sans `Describe`** ne publie pas de contrat : Kiwibi oublie alors celui d'un programme précédent.
-- Les noms sont affichés tels quels, dans la langue que vous choisissez.
+- Les noms sont affichés tels quels, dans la langue de la carte, sauf s'ils sont [traduits](#les-langues-080).

@@ -146,6 +146,37 @@ kiwibi.Start(code, esp_app_get_description()->version);
 
 Without `PROJECT_VER`, ESP-IDF uses the last git commit id (`3628ec0-dirty`). A version of another form is not refused: the component writes it in the board's log, and Kiwibi shows it as it is.
 
+### Languages (0.8.0)
+
+Everyone sees Kiwibi in their own language (French or English). The board's texts too, if it translates them: names, parameters, choices, warnings, groups, element kinds and descriptions.
+
+```cpp
+namespace Key = kiwibi::Key;
+kiwibi.SetLanguage("fr");   // the language of the texts written above; French if nothing is said
+kiwibi.Translate("en", {{Key::Name(), "Desk lamp"},
+                        {Key::Signal("glow"), "Glow"},
+                        {Key::About("glow"), "Light given out, measured by the lamp's sensor."},
+                        {Key::Group("Lumière"), "Light"},
+                        {Key::Order("mood"), "Mood"},
+                        {Key::Choice("mood", "value", "warm"), "Warm"}});
+```
+
+| Key | The text |
+|---|---|
+| `Key::Name()` | the model's name (`Describe`) |
+| `Key::Signal(code)`, `Key::About(code)` | a measurement's or event's name, its description |
+| `Key::Order(code)`, `Key::OrderAbout(code)`, `Key::Warning(code)` | a command's name, its description, its warning |
+| `Key::Parameter(command, parameter)`, `Key::Choice(command, parameter, choice)` | a parameter's or a choice's name |
+| `Key::Group(name)` | a group of commands, by its name in the board's language |
+| `Key::Kind(kind)`, `Key::Order("light.on")` | an element kind, one of its commands |
+
+- **Optional**: what is not translated stays in the board's language.
+- **The shared vocabulary is already translated** by Kiwibi: `temperature`, `reboot`… need nothing.
+- A key that names no text, or a translation into the board's own language, is ignored without refusing the contract; the component reports it in the log (`ContractWarnings`).
+- A translated description follows the same rule as the others (120 characters, no address or tag). If one of them changes, the consent given to the assistant lapses, as for the original description.
+- Translations count towards the contract's 16 KB.
+- An older Kiwibi ignores these two fields.
+
 ### Rules
 
 - **Codes**: lowercase without accents, digits and `_`, a letter first, 40 characters at most. They are only valid for your board: two developers can pick the same one without clashing.
@@ -153,4 +184,4 @@ Without `PROJECT_VER`, ESP-IDF uses the last git commit id (`3628ec0-dirty`). A 
 - **Limits**: 16 KB for the contract, 64 measurements and events, 64 commands, 10 parameters per command, names of 60 characters on one line, units of 12 characters.
 - **An incorrect contract is rejected as a whole**, and Kiwibi keeps the previous one. So check codes and limits. Beyond 16 KB, the component does not send it and says so in the board's log.
 - **A program without `Describe`** publishes no contract: Kiwibi then forgets the one of a previous program.
-- Names are shown as they are, in the language you choose.
+- Names are shown as they are, in the board's language, unless they are [translated](#languages-080).

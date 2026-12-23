@@ -13,6 +13,7 @@
 | `SetState(valeurs)` | annonce l'état des actionneurs et des réglages. N'envoie rien si rien n'a changé |
 | `Describe(modèle, nom, fabricant)` | publie le [contrat](Contrat) de la carte |
 | `SetCategory(catégorie)` | donne le rôle principal de la carte, pour son [icône](Contrat#la-catégorie-060) |
+| `SetLanguage(langue)`, `Translate(langue, textes)` | la langue des textes de la carte, et leurs [traductions](Contrat#les-langues-080) |
 | `OnOrder(nom, description, fonction)` | déclare un ordre et le décrit à Kiwibi |
 | `DescribeMeasure(…)`, `DescribeEvent(…)` | décrit une mesure ou un événement qui n'est pas au catalogue |
 | `DescribeElementKind(…)`, `OnElementOrder(…)` | décrit une sorte d'[élément](Contrat#des-objets-derrière-la-carte--les-éléments-050) (une ampoule) et ses ordres |

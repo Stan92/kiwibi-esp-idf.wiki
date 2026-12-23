@@ -17,7 +17,7 @@ dependencies:
   kiwibi:
     git: https://github.com/Stan92/kiwibi-esp-idf.git
     path: kiwibi
-    version: v0.7.0
+    version: v0.8.0
 ```
 
 `idf.py build` then downloads the component, along with Espressif's MQTT client and cJSON.

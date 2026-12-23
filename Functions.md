@@ -13,6 +13,7 @@
 | `SetState(values)` | publishes the state of actuators and settings. Sends nothing if nothing changed |
 | `Describe(model, name, maker)` | publishes the board's [contract](Contract) |
 | `SetCategory(category)` | gives the board's main role, for its [icon](Contract#category-060) |
+| `SetLanguage(language)`, `Translate(language, texts)` | the language of the board's texts, and their [translations](Contract#languages-080) |
 | `OnOrder(name, description, function)` | declares a command and describes it to Kiwibi |
 | `DescribeMeasure(…)`, `DescribeEvent(…)` | describes a measurement or an event that is not in the catalogue |
 | `DescribeElementKind(…)`, `OnElementOrder(…)` | describes a kind of [element](Contract#objects-behind-the-board-elements-050) (a bulb) and its commands |
