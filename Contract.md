@@ -177,6 +177,14 @@ kiwibi.Translate("en", {{Key::Name(), "Desk lamp"},
 - Translations count towards the contract's 16 KB.
 - An older Kiwibi ignores these two fields.
 
+### The board's health (0.9.0)
+
+Nothing to write: the component does it, so Kiwibi can tell whether a board crashes or has a weak Wi-Fi signal ("Fleet status" page).
+
+- **At each startup**, the `restarted` event (`Event::Restarted`), with the reason in `reason`: `power_on`, `software` (restart asked by the program), `crash`, `watchdog` (program stuck), `brownout` (voltage too low), `sleep` (woken from deep sleep), `button` (reset button), `unknown`. It is kept like any event and sent at the first connection.
+- **In the status** (`health`), at connection and then every 5 minutes: the Wi-Fi signal in dBm (`wifi`, absent without Wi-Fi), the seconds since startup (`uptime`) and the lowest free memory since startup, in bytes (`lowest_heap`).
+- The Python, .NET and MicroPython examples send neither: these fields are optional. An older Kiwibi ignores them.
+
 ### Rules
 
 - **Codes**: lowercase without accents, digits and `_`, a letter first, 40 characters at most. They are only valid for your board: two developers can pick the same one without clashing.

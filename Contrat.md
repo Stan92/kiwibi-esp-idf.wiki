@@ -177,6 +177,14 @@ kiwibi.Translate("en", {{Key::Name(), "Desk lamp"},
 - Les traductions comptent dans les 16 Ko du contrat.
 - Un Kiwibi plus ancien ignore ces deux champs.
 
+### La santé de la carte (0.9.0)
+
+Rien à écrire : le composant s'en charge, pour que Kiwibi dise si une carte plante ou si son Wi-Fi est faible (page « État du parc »).
+
+- **À chaque démarrage**, l'événement `restarted` (`Event::Restarted`), avec la raison dans `reason` : `power_on` (mise sous tension), `software` (redémarrage voulu), `crash` (plantage), `watchdog` (programme bloqué), `brownout` (tension trop basse), `sleep` (réveil d'un sommeil profond), `button` (bouton de remise à zéro), `unknown`. Il est gardé comme tout événement et part à la première connexion.
+- **Dans l'état** (`health`), à la connexion puis toutes les 5 minutes : le signal Wi-Fi en dBm (`wifi`, absent sans Wi-Fi), les secondes depuis le démarrage (`uptime`) et la mémoire libre la plus basse depuis le démarrage, en octets (`lowest_heap`).
+- Les exemples Python, .NET et MicroPython n'envoient ni l'un ni l'autre : ces champs sont facultatifs. Un Kiwibi plus ancien les ignore.
+
 ### Les règles
 
 - **Les codes** : minuscules sans accent, chiffres et `_`, une lettre d'abord, 40 caractères au plus. Ils ne valent que pour votre carte : deux développeurs peuvent choisir le même sans se gêner.
