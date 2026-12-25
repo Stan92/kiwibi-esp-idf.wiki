@@ -185,6 +185,38 @@ Rien à écrire : le composant s'en charge, pour que Kiwibi dise si une carte pl
 - **Dans l'état** (`health`), à la connexion puis toutes les 5 minutes : le signal Wi-Fi en dBm (`wifi`, absent sans Wi-Fi), les secondes depuis le démarrage (`uptime`) et la mémoire libre la plus basse depuis le démarrage, en octets (`lowest_heap`).
 - Les exemples Python, .NET et MicroPython n'envoient ni l'un ni l'autre : ces champs sont facultatifs. Un Kiwibi plus ancien les ignore.
 
+### Pourquoi la carte n'a pas pu se connecter (0.10.0)
+
+Quand une carte ne joint pas Kiwibi, Kiwibi ne peut pas savoir pourquoi : elle ne lui parle pas. Le composant garde donc la dernière erreur de connexion et l'envoie à la liaison réussie suivante, une seule fois, dans `health.last_error` : `{"code":"wifi_password","count":37,"at":1798224291}` (`at` : secondes Unix, absent si la carte ne connaissait pas l'heure).
+
+| Code | Ce qui s'est passé |
+|---|---|
+| `wifi_not_found` | réseau Wi-Fi introuvable (nom, bande 2,4 GHz, distance) |
+| `wifi_password` | mot de passe Wi-Fi refusé |
+| `no_ip` | reliée au Wi-Fi, mais aucune adresse IP reçue en 30 s |
+| `dns` | nom du serveur introuvable |
+| `tls` | liaison chiffrée refusée (certificat, heure de la carte) |
+| `mqtt_refused` | Kiwibi refuse la clé (carte déliée, nouvelle clé créée) |
+| `mqtt_unreachable` | serveur injoignable |
+
+```cpp
+nvs_flash_init();
+esp_event_loop_create_default();
+kiwibi::WatchConnection();   // avant le Wi-Fi : sinon ses erreurs du démarrage ne sont pas vues
+// … connecter le Wi-Fi, puis kiwibi.Start(…) …
+
+// Sur la page web ou l'écran de la carte, quand Kiwibi n'est pas joignable :
+if (const auto last = kiwibi::LastConnectionError())
+{
+    printf("%s, %u fois\n", kiwibi::CodeOf(last->error), static_cast<unsigned>(last->count));
+}
+```
+
+- `Start` appelle aussi `WatchConnection` : sans l'appel avant le Wi-Fi, seules les erreurs qui suivent `Start` sont vues.
+- L'erreur est gardée en mémoire permanente (espace `kiwibi` de NVS), même après un redémarrage : écrite à la 1re, 2e, 4e, 8e… répétition, pour ne pas user la mémoire flash. Sans `nvs_flash_init()`, elle reste en mémoire vive.
+- Pendant que la carte n'a pas d'adresse IP, les échecs vers le serveur ne sont pas notés : la cause est déjà le Wi-Fi.
+- Python, .NET et MicroPython remplissent le même champ avec ce qu'ils savent (`dns`, `tls`, `mqtt_refused`, `mqtt_unreachable`), en mémoire seulement : `last_error` (Python, MicroPython) ou `LastError` (.NET).
+
 ### Les règles
 
 - **Les codes** : minuscules sans accent, chiffres et `_`, une lettre d'abord, 40 caractères au plus. Ils ne valent que pour votre carte : deux développeurs peuvent choisir le même sans se gêner.

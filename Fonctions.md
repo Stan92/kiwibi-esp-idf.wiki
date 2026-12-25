@@ -18,6 +18,8 @@
 | `DescribeMeasure(…)`, `DescribeEvent(…)` | décrit une mesure ou un événement qui n'est pas au catalogue |
 | `DescribeElementKind(…)`, `OnElementOrder(…)` | décrit une sorte d'[élément](Contrat#des-objets-derrière-la-carte--les-éléments-050) (une ampoule) et ses ordres |
 | `SetElements(liste)` | annonce la liste des éléments et leur état |
+| `kiwibi::WatchConnection()` | écoute le Wi-Fi pour savoir [pourquoi la carte ne se connecte pas](Contrat#pourquoi-la-carte-na-pas-pu-se-connecter-0100) ; avant le Wi-Fi |
+| `kiwibi::LastConnectionError()` | la dernière erreur de connexion, à montrer sur la carte |
 | `Reply(ordre, résultat)` | répond à un ordre d'élément dont la fonction a rendu `Later()` |
 
 ### Les noms

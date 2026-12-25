@@ -185,6 +185,38 @@ Nothing to write: the component does it, so Kiwibi can tell whether a board cras
 - **In the status** (`health`), at connection and then every 5 minutes: the Wi-Fi signal in dBm (`wifi`, absent without Wi-Fi), the seconds since startup (`uptime`) and the lowest free memory since startup, in bytes (`lowest_heap`).
 - The Python, .NET and MicroPython examples send neither: these fields are optional. An older Kiwibi ignores them.
 
+### Why the board could not connect (0.10.0)
+
+When a board cannot reach Kiwibi, Kiwibi cannot know why: the board does not talk to it. So the component keeps the last connection error and sends it with the next successful connection, once, in `health.last_error`: `{"code":"wifi_password","count":37,"at":1798224291}` (`at`: Unix seconds, absent if the board did not know the time).
+
+| Code | What happened |
+|---|---|
+| `wifi_not_found` | Wi-Fi network not found (name, 2.4 GHz band, distance) |
+| `wifi_password` | Wi-Fi password refused |
+| `no_ip` | joined the Wi-Fi, but got no IP address within 30 s |
+| `dns` | server name not found |
+| `tls` | encrypted link refused (certificate, board's clock) |
+| `mqtt_refused` | Kiwibi refuses the key (board unlinked, new key created) |
+| `mqtt_unreachable` | server unreachable |
+
+```cpp
+nvs_flash_init();
+esp_event_loop_create_default();
+kiwibi::WatchConnection();   // before Wi-Fi: otherwise its startup errors are not seen
+// … connect the Wi-Fi, then kiwibi.Start(…) …
+
+// On the board's web page or screen, when Kiwibi cannot be reached:
+if (const auto last = kiwibi::LastConnectionError())
+{
+    printf("%s, %u times\n", kiwibi::CodeOf(last->error), static_cast<unsigned>(last->count));
+}
+```
+
+- `Start` also calls `WatchConnection`: without the call before Wi-Fi, only the errors after `Start` are seen.
+- The error is kept in non-volatile storage (NVS namespace `kiwibi`), even across restarts: written at the 1st, 2nd, 4th, 8th… repetition, so as not to wear the flash. Without `nvs_flash_init()`, it stays in RAM.
+- While the board has no IP address, failures to reach the server are not recorded: the cause is already the Wi-Fi.
+- Python, .NET and MicroPython fill the same field with what they know (`dns`, `tls`, `mqtt_refused`, `mqtt_unreachable`), in memory only: `last_error` (Python, MicroPython) or `LastError` (.NET).
+
 ### Rules
 
 - **Codes**: lowercase without accents, digits and `_`, a letter first, 40 characters at most. They are only valid for your board: two developers can pick the same one without clashing.

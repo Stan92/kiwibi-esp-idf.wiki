@@ -18,6 +18,8 @@
 | `DescribeMeasure(…)`, `DescribeEvent(…)` | describes a measurement or an event that is not in the catalogue |
 | `DescribeElementKind(…)`, `OnElementOrder(…)` | describes a kind of [element](Contract#objects-behind-the-board-elements-050) (a bulb) and its commands |
 | `SetElements(list)` | announces the list of elements and their state |
+| `kiwibi::WatchConnection()` | watches the Wi-Fi to know [why the board does not connect](Contract#why-the-board-could-not-connect-0100); before Wi-Fi |
+| `kiwibi::LastConnectionError()` | the last connection error, to show on the board |
 | `Reply(command, result)` | answers an element command whose handler returned `Later()` |
 
 ### Names
